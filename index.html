@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DolaWorks — Local-First Micro-Tool Studio</title>
+  <meta name="description" content="Focused browser extensions and single-purpose gadgets. 1-minute setup, zero backend, 100% local privacy." />
+  <link rel="canonical" href="https://dolaworks.github.io/en/" />
+  <link rel="alternate" hreflang="en" href="https://dolaworks.github.io/en/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://dolaworks.github.io/zh/" />
+  <link rel="alternate" hreflang="ja" href="https://dolaworks.github.io/ja/" />
+  <link rel="alternate" hreflang="x-default" href="https://dolaworks.github.io/en/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=/en/" />
+  </noscript>
+  <script>
+    (function () {
+      var supported = ['en', 'zh', 'ja'];
+      var target = '';
+      try {
+        var saved = localStorage.getItem('dw_lang');
+        if (saved && supported.indexOf(saved) !== -1) {
+          target = saved;
+        }
+      } catch (e) {}
+
+      if (!target) {
+        var langs = (navigator.languages && navigator.languages.length)
+          ? navigator.languages
+          : [navigator.language || 'en'];
+        for (var i = 0; i < langs.length; i++) {
+          var code = String(langs[i] || '').toLowerCase();
+          if (code.indexOf('zh') === 0) {
+            target = 'zh';
+            break;
+          }
+          if (code.indexOf('ja') === 0) {
+            target = 'ja';
+            break;
+          }
+          if (code.indexOf('en') === 0) {
+            target = 'en';
+            break;
+          }
+        }
+      }
+      if (!target) target = 'en';
+      window.location.replace('/' + target + '/');
+    })();
+  </script>
+</head>
+<body>
+  <main class="section">
+    <div class="container" style="max-width: 640px; padding-top: 60px;">
+      <div class="privacy-box">
+        <p class="mono" style="color: var(--dw-blue-dark); font-weight: 700; margin: 0 0 8px;">DOLAWORKS // LANGUAGE_SELECT</p>
+        <h1 style="margin: 0 0 12px; font-size: 24px;">Redirecting to DolaWorks…</h1>
+        <p>Select your preferred language if automatic redirect does not start:</p>
+        <div class="cta-row" style="margin-top: 18px;">
+          <a class="btn btn-ghost" href="/en/" data-set-lang="en">EN</a>
+        <a class="btn btn-ghost" href="/zh/" data-set-lang="zh">中文</a>
+        <a class="btn btn-ghost" href="/ja/" data-set-lang="ja">日本語</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

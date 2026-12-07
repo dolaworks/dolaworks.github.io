@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Mutual Cleaner（推特未互关清理助手） — DolaWorks</title>
+  <meta name="description" content="纯本地运行的 Chrome MV3 扩展：在 X Following 页面一键高亮未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。" />
+  <link rel="canonical" href="https://dolaworks.github.io/zh/tools/x-mutual-cleaner/" />
+  <link rel="alternate" hreflang="en" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://dolaworks.github.io/zh/tools/x-mutual-cleaner/" />
+  <link rel="alternate" hreflang="ja" href="https://dolaworks.github.io/ja/tools/x-mutual-cleaner/" />
+  <link rel="alternate" hreflang="x-default" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DolaWorks" />
+  <meta property="og:title" content="X Mutual Cleaner（推特未互关清理助手） — DolaWorks" />
+  <meta property="og:description" content="纯本地运行的 Chrome MV3 扩展：在 X Following 页面一键高亮未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。" />
+  <meta property="og:url" content="https://dolaworks.github.io/zh/tools/x-mutual-cleaner/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="X Mutual Cleaner（推特未互关清理助手） — DolaWorks" />
+  <meta name="twitter:description" content="纯本地运行的 Chrome MV3 扩展：在 X Following 页面一键高亮未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=5603e782" />
+  <link rel="stylesheet" href="/assets/styles.css?v=429fd038" />
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/zh/">
+        <svg class="brand-bell" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="32" height="32" rx="10" fill="#0095D9" stroke="#1E293B" stroke-width="2.2"/>
+  <circle cx="18" cy="7.5" r="2.2" fill="#FFD400" stroke="#1E293B" stroke-width="1.8"/>
+  <circle cx="18" cy="18.5" r="9.2" fill="#FFD400" stroke="#1E293B" stroke-width="2"/>
+  <path d="M10.8 16.5C13.2 15.1 22.8 15.1 25.2 16.5" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="18" cy="20.8" r="2" fill="#1E293B"/>
+  <path d="M18 22.8V26.6" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <path d="M13.8 13.2C14.7 11.8 16.5 11.3 18 11.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+        <span class="brand-text">
+          <span class="brand-name">DolaWorks</span>
+          <span class="brand-sub">GADGET LAB</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="/zh/#tools">道具架</a>
+          <a class="nav-link" href="/zh/#principles">理念</a>
+          <a class="nav-link" href="/zh/#privacy">隐私声明</a>
+        </nav>
+        <a class="icon-link" href="https://github.com/dolaworks" target="_blank" rel="noopener noreferrer" aria-label="访问 DolaWorks GitHub" title="访问 DolaWorks GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+        </a>
+        <div class="lang-switcher" role="navigation" aria-label="Language">
+          <a class="lang-btn" href="/en/tools/x-mutual-cleaner/" data-set-lang="en" hreflang="en">EN</a><a class="lang-btn is-active" href="/zh/tools/x-mutual-cleaner/" data-set-lang="zh" hreflang="zh-Hans">中文</a><a class="lang-btn" href="/ja/tools/x-mutual-cleaner/" data-set-lang="ja" hreflang="ja">日本語</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="detail-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/zh/">DolaWorks</a>
+          <span>/</span>
+          <a href="/zh/#tools">道具架</a>
+          <span>/</span>
+          <span>Gadget #01 · x-mutual-cleaner</span>
+        </nav>
+
+        <div class="detail-hero-grid">
+          <div class="fade-up">
+            <div class="tool-badges">
+              <span class="badge badge-gold">Gadget #01</span>
+              <span class="badge badge-blue">v0.1.0</span>
+              <span class="badge badge-neutral">Chrome MV3</span>
+              <span class="badge badge-green">100% Local</span>
+            </div>
+            <h1 class="detail-title">X Mutual Cleaner（推特未互关清理助手）</h1>
+            <p class="detail-subtitle">在 X（Twitter）Following 页面纯本地标记未互关账号，支持高粉保护、粉关比过滤与限速安全清理。</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/dolaworks/extensions/releases" target="_blank" rel="noopener noreferrer">下载 Release ZIP ↓</a>
+              <a class="btn btn-ghost" href="#install">3 步安装指南 ↓</a>
+              <a class="btn btn-door" href="https://github.com/dolaworks/extensions/tree/main/extensions/x-mutual-cleaner" target="_blank" rel="noopener noreferrer">
+                <svg class="door-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="3" y="2" width="14" height="16" rx="2.5" fill="#FF6B9D" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="5.5" y="4.5" width="9" height="11" rx="1" fill="#FF8FB6" stroke="#1E293B" stroke-width="1.4"/>
+  <circle cx="12.5" cy="10.2" r="1.3" fill="#FFD400" stroke="#1E293B" stroke-width="1.1"/>
+</svg>
+                <span>GitHub 源码 ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="product-mockup fade-up" aria-label="Product interface preview">
+            <div class="mockup-feed">
+              <div class="mockup-row is-amber">
+                <div class="mockup-user">
+                  <div class="mockup-avatar" aria-hidden="true"></div>
+                  <div>
+                    <div class="mockup-handle">@example_creator</div>
+                    <div class="mockup-meta">Followers 1,240 · Ratio 0.42</div>
+                  </div>
+                </div>
+                <span class="badge badge-gold">未互关</span>
+              </div>
+              <div class="mockup-row">
+                <div class="mockup-user">
+                  <div class="mockup-avatar" aria-hidden="true"></div>
+                  <div>
+                    <div class="mockup-handle">@official_studio</div>
+                    <div class="mockup-meta">Followers 48,900 · Ratio 124.0</div>
+                  </div>
+                </div>
+                <span class="badge badge-green">高粉保护</span>
+              </div>
+            </div>
+
+            <div class="mockup-float-panel">
+              <div class="panel-head">
+                <span>X Mutual Cleaner // v0.1.0</span>
+                <span class="badge badge-gold">仅标记预览</span>
+              </div>
+              <div class="panel-stats">
+                <div class="panel-stat">
+                  <strong>128</strong>
+                  <span>已扫描</span>
+                </div>
+                <div class="panel-stat">
+                  <strong class="val-red">24</strong>
+                  <span>待审阅</span>
+                </div>
+                <div class="panel-stat">
+                  <strong class="val-green">19</strong>
+                  <span>已保护</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">核心功能亮点</h2>
+        </div>
+        <div class="features-grid">
+          
+        <article class="feature-card">
+          <span class="badge badge-gold">Dry-run</span>
+          <h3>仅标记预览模式（不误删）</h3>
+          <p>打开 X Following 页面即可本地识别并高亮所有“你已关注但对方未回关”的账号，先预览、勾选、排除，再决定是否清理。</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="badge badge-blue">Protected</span>
+          <h3>高粉保护规则</h3>
+          <p>自定义粉丝数阈值（如 &gt;= 10,000），命中大 V、媒体号或官方账号时自动保留，避免误伤重要关注对象。</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="badge badge-pink">Followers / Following</span>
+          <h3>粉关比精准过滤</h3>
+          <p>支持按「粉丝数 / 关注数」比例（&gt;= 或 &lt;=）精细筛选，并可独立选择命中后的动作：保留、纳入清理或仅标记。</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="badge badge-red">Rate-Limited</span>
+          <h3>限速安全清理与一键暂停</h3>
+          <p>内置随机抖动间隔、单次清理数量上限与实时进度统计，支持随时一键暂停或停止，绝不在后台静默取关。</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">3 步快速安装</h2>
+        </div>
+        <div class="steps-grid">
+          
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h3>下载 Release 压缩包并解压</h3>
+          <p>前往 GitHub Release 下载最新 x-mutual-cleaner ZIP 包，并解压到本地固定文件夹。</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h3>开启浏览器开发者模式</h3>
+          <p>在 Chrome / Edge / Arc / Brave 地址栏打开 chrome://extensions，打开右上角「开发者模式」开关。</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h3>加载已解压扩展并打开 X</h3>
+          <p>点击「加载已解压的扩展程序」选中解压目录，打开 X 的 Following 页面即可在右下角看到控制面板。</p>
+        </article>
+        </div>
+        <div class="copy-bar">
+          <div>
+            <span class="copy-hint">在 Chrome / Edge / Arc / Brave 地址栏打开：</span>
+            <code class="copy-code">chrome://extensions</code>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-text="chrome://extensions"
+            data-default-label="复制地址"
+            data-copied-label="已复制 ✓"
+          >复制地址</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="privacy-box">
+          <div class="privacy-box-head">
+            <svg class="mini-bell" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+  <circle cx="14" cy="4.5" r="2" fill="#FFD400" stroke="#1E293B" stroke-width="1.8"/>
+  <circle cx="14" cy="15" r="9.5" fill="#FFD400" stroke="#1E293B" stroke-width="2"/>
+  <path d="M6.5 13C9.2 11.5 18.8 11.5 21.5 13" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="14" cy="17.5" r="2" fill="#1E293B"/>
+  <path d="M14 19.5V23.5" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <path d="M9.5 9.8C10.4 8.4 12.1 7.9 13.5 7.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+            <h2>本地隐私与风险提示</h2>
+          </div>
+          <p>本插件为纯本地运行的 Chrome Manifest V3 扩展，仅在您主动访问 x.com / twitter.com 时读取当前页面已加载 DOM 与前端统计数据。规则配置仅存于本地 chrome.storage.local，零 Cookie/Token 读取、零外部请求、零后台静默取关。</p>
+          <p>风险提示：本工具为非官方社区插件。短时间内批量取关存在触发 X 平台频率限制（Rate Limit）的风险，建议优先使用「仅标记预览」审阅名单后再分批小量执行。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">常见问题（FAQ）</h2>
+        </div>
+        <div class="faq-list">
+          
+        <details class="faq-item" open>
+          <summary>如何更新或卸载插件？</summary>
+          <div class="faq-answer">更新时只需下载新版 Release ZIP 覆盖解压目录，并在 chrome://extensions 页面点击刷新按钮即可；卸载直接点击「移除」。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>使用它会导致 X 账号被封禁或限流吗？</summary>
+          <div class="faq-answer">插件内置随机安全延迟与单次上限保护，且所有取关均需您在当前页面显式触发。但 X 平台对高频取关有风控限制，请务必先用 Dry-run 模式预览并分批小量清理。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>为什么部分账号会显示“缺失粉丝数被保守跳过”？</summary>
+          <div class="faq-answer">X 页面采用滚动懒加载策略，部分尚未加载出完整资料数据的账号无法获取准确粉丝数。为防止误删高粉账号，插件会保守跳过此类账号。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>支持哪些浏览器？</summary>
+          <div class="faq-answer">支持所有兼容 Chrome Manifest V3 的 Chromium 内核浏览器，包括 Google Chrome、Microsoft Edge、Arc 与 Brave。</div>
+        </details>
+        </div>
+        <div class="detail-back-row">
+          <a class="btn btn-door" href="/zh/#tools">
+            <svg class="door-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <rect x="3" y="2" width="14" height="16" rx="2.5" fill="#FF6B9D" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="5.5" y="4.5" width="9" height="11" rx="1" fill="#FF8FB6" stroke="#1E293B" stroke-width="1.4"/>
+  <circle cx="12.5" cy="10.2" r="1.3" fill="#FFD400" stroke="#1E293B" stroke-width="1.1"/>
+</svg>
+            <span>穿过任意门返回道具陈列架</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>DolaWorks — 专注单点痛点的纯本地百宝袋实验室。</div>
+      <div class="footer-links">
+        <a href="/privacy/">隐私声明</a>
+        <a href="https://github.com/dolaworks" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="/en/tools/x-mutual-cleaner/" data-set-lang="en" hreflang="en">EN</a><a href="/zh/tools/x-mutual-cleaner/" data-set-lang="zh" hreflang="zh-Hans">中文</a><a href="/ja/tools/x-mutual-cleaner/" data-set-lang="ja" hreflang="ja">日本語</a>
+      </div>
+    </div>
+  </footer>
+
+  <button
+    type="button"
+    class="copter-top-btn"
+    data-scroll-top="true"
+    aria-label="竹蜻蜓回顶"
+    title="竹蜻蜓回顶"
+  >
+    <svg class="copter-svg" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <g class="copter-blades">
+    <ellipse cx="16" cy="8.5" rx="12" ry="3.2" fill="#FFD400" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="16" cy="8.5" r="2.5" fill="#EF4444" stroke="#1E293B" stroke-width="1.8"/>
+  </g>
+  <path d="M16 11.7V21" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M10.5 25.5C10.5 22.462 12.962 20 16 20C19.038 20 21.5 22.462 21.5 25.5H10.5Z" fill="#0095D9" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+  </button>
+
+  <script src="/assets/app.js?v=920f4b93" defer></script>
+</body>
+</html>

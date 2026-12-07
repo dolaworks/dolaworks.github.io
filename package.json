@@ -1,0 +1,10 @@
+{
+  "name": "dolaworks-landing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DolaWorks official landing page and micro-tools wall (GitHub Pages static site)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}
