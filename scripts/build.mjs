@@ -55,3 +55,34 @@ for (const { code: lang } of SITE.languages) {
     writeOutput(`${lang}/tools/${tool.slug}/index.html`, detailHtml);
   }
 }
+
+// 4. Generate sitemap.xml and robots.txt for Google Search Console
+const today = new Date().toISOString().slice(0, 10);
+const urls = [
+  ...SITE.languages.map((l) => `${SITE.siteUrl}/${l.code}/`),
+  ...SITE.languages.flatMap((l) =>
+    TOOLS.map((tool) => `${SITE.siteUrl}/${l.code}/tools/${tool.slug}/`)
+  ),
+  `${SITE.siteUrl}/privacy/`
+];
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (loc) => `  <url>
+    <loc>${loc}</loc>
+    <lastmod>${today}</lastmod>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+writeOutput('sitemap.xml', sitemapXml);
+
+const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: ${SITE.siteUrl}/sitemap.xml
+`;
+writeOutput('robots.txt', robotsTxt);

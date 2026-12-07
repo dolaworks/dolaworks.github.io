@@ -22,6 +22,7 @@ export function renderRootRedirectPage() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="d7sdXX2JU3t0wrwNuBo6hPqeR_WyFYBh4xTHKMk0mXs" />
   <title>${SITE.brand} — Local-First Micro-Tool Studio</title>
   <meta name="description" content="${escapeHtml(I18N.en.meta.description)}" />
   <link rel="canonical" href="${SITE.siteUrl}/en/" />
