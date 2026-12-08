@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="d7sdXX2JU3t0wrwNuBo6hPqeR_WyFYBh4xTHKMk0mXs" />
-  <title>X Mutual Cleaner — DolaWorks</title>
-  <meta name="description" content="Local-first Chrome MV3 extension to preview non-mutual accounts on X (Twitter) with high-follower protection, ratio filtering, and rate-limited cleanup." />
+  <title>X Mutual Cleaner — Unfollow Non Followers on X Safely (Chrome Extension) | DolaWorks</title>
+  <meta name="description" content="Free local-first Chrome MV3 extension to check and safely unfollow non followers on X (Twitter). Preview non-mutuals with high-follower protection, ratio filtering, and rate-limited cleanup." />
   <link rel="canonical" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
   <link rel="alternate" hreflang="en" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
   <link rel="alternate" hreflang="zh-Hans" href="https://dolaworks.github.io/zh/tools/x-mutual-cleaner/" />
@@ -13,14 +13,88 @@
   <link rel="alternate" hreflang="x-default" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DolaWorks" />
-  <meta property="og:title" content="X Mutual Cleaner — DolaWorks" />
-  <meta property="og:description" content="Local-first Chrome MV3 extension to preview non-mutual accounts on X (Twitter) with high-follower protection, ratio filtering, and rate-limited cleanup." />
+  <meta property="og:title" content="X Mutual Cleaner — Unfollow Non Followers on X Safely (Chrome Extension) | DolaWorks" />
+  <meta property="og:description" content="Free local-first Chrome MV3 extension to check and safely unfollow non followers on X (Twitter). Preview non-mutuals with high-follower protection, ratio filtering, and rate-limited cleanup." />
   <meta property="og:url" content="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
+  <meta property="og:image" content="https://dolaworks.github.io/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="X Mutual Cleaner — Unfollow Non Followers on X Safely (Chrome Extension) | DolaWorks" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="X Mutual Cleaner — DolaWorks" />
-  <meta name="twitter:description" content="Local-first Chrome MV3 extension to preview non-mutual accounts on X (Twitter) with high-follower protection, ratio filtering, and rate-limited cleanup." />
+  <meta name="twitter:title" content="X Mutual Cleaner — Unfollow Non Followers on X Safely (Chrome Extension) | DolaWorks" />
+  <meta name="twitter:description" content="Free local-first Chrome MV3 extension to check and safely unfollow non followers on X (Twitter). Preview non-mutuals with high-follower protection, ratio filtering, and rate-limited cleanup." />
+  <meta name="twitter:image" content="https://dolaworks.github.io/assets/og-cover.png" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=5603e782" />
-  <link rel="stylesheet" href="/assets/styles.css?v=429fd038" />
+  <link rel="stylesheet" href="/assets/styles.css?v=2ee8eb5c" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "X Mutual Cleaner",
+  "description": "Free local-first Chrome MV3 extension to check and safely unfollow non followers on X (Twitter). Preview non-mutuals with high-follower protection, ratio filtering, and rate-limited cleanup.",
+  "url": "https://dolaworks.github.io/en/tools/x-mutual-cleaner/",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome, Edge, Arc, Brave (Chromium MV3)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/dolaworks/extensions/releases",
+  "codeRepository": "https://github.com/dolaworks/extensions/tree/main/extensions/x-mutual-cleaner",
+  "image": "https://dolaworks.github.io/assets/og-cover.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "DolaWorks",
+    "url": "https://dolaworks.github.io/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I update or uninstall the extension?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To update, download the new Release ZIP, replace the extracted folder contents, and click the Reload icon in chrome://extensions. To uninstall, click Remove on the extension card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will this get my X account banned or rate-limited?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The extension uses randomized delays and a per-run cap to reduce risk, and never runs silently in the background. However, X enforces strict rate limits on rapid unfollowing—use Dry-run first and clean in small batches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some accounts marked as missing follower counts and skipped?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "X loads profile metrics lazily while scrolling. If follower counts have not been observed yet for an account, the extension conservatively skips it to avoid accidental unfollowing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which browsers are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any Chromium-based browser supporting Manifest V3 unpacked extensions, including Google Chrome, Microsoft Edge, Arc, and Brave."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -72,12 +146,12 @@
           <div class="fade-up">
             <div class="tool-badges">
               <span class="badge badge-gold">Gadget #01</span>
-              <span class="badge badge-blue">v0.1.0</span>
+              <span class="badge badge-blue">v1.0.0</span>
               <span class="badge badge-neutral">Chrome MV3</span>
               <span class="badge badge-green">100% Local</span>
             </div>
             <h1 class="detail-title">X Mutual Cleaner</h1>
-            <p class="detail-subtitle">Highlight and safely unfollow non-mutual accounts on X Following with follower thresholds and ratio rules.</p>
+            <p class="detail-subtitle">Find, highlight, and safely unfollow non followers on X Following with high-follower protection and ratio rules.</p>
             <div class="cta-row">
               <a class="btn btn-primary" href="https://github.com/dolaworks/extensions/releases" target="_blank" rel="noopener noreferrer">Download Release ZIP ↓</a>
               <a class="btn btn-ghost" href="#install">3-Step Install ↓</a>
@@ -118,7 +192,7 @@
 
             <div class="mockup-float-panel">
               <div class="panel-head">
-                <span>X Mutual Cleaner // v0.1.0</span>
+                <span>X Mutual Cleaner // v1.0.0</span>
                 <span class="badge badge-gold">Dry-run</span>
               </div>
               <div class="panel-stats">

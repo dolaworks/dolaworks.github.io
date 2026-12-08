@@ -17,17 +17,34 @@ export function renderRootRedirectPage() {
     )
     .join('\n        ');
 
+  const ogImageUrl = `${SITE.siteUrl}/assets/og-cover.png`;
+  const title = I18N.en.meta.title;
+  const description = I18N.en.meta.description;
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="d7sdXX2JU3t0wrwNuBo6hPqeR_WyFYBh4xTHKMk0mXs" />
-  <title>${SITE.brand} — Local-First Micro-Tool Studio</title>
-  <meta name="description" content="${escapeHtml(I18N.en.meta.description)}" />
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
   <link rel="canonical" href="${SITE.siteUrl}/en/" />
 ${hreflangs}
   <link rel="alternate" hreflang="x-default" href="${SITE.siteUrl}/en/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${SITE.brand}" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:url" content="${SITE.siteUrl}/" />
+  <meta property="og:image" content="${ogImageUrl}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(description)}" />
+  <meta name="twitter:image" content="${ogImageUrl}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="/assets/styles.css" />
   <noscript>
@@ -89,14 +106,31 @@ ${hreflangs}
 }
 
 export function renderPrivacyPage() {
+  const ogImageUrl = `${SITE.siteUrl}/assets/og-cover.png`;
+  const title = `Privacy Policy — ${SITE.brand}`;
+  const description = I18N.en.meta.description;
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — ${SITE.brand}</title>
-  <meta name="description" content="${escapeHtml(I18N.en.meta.description)}" />
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
   <link rel="canonical" href="${SITE.siteUrl}/privacy/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${SITE.brand}" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:url" content="${SITE.siteUrl}/privacy/" />
+  <meta property="og:image" content="${ogImageUrl}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(description)}" />
+  <meta name="twitter:image" content="${ogImageUrl}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>

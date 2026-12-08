@@ -27,16 +27,26 @@ export function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+export function serializeJsonLd(data) {
+  return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+}
+
 export function renderLayout({
   lang,
   title,
   description,
   routeSuffix,
   canonicalPath,
-  bodyHtml
+  bodyHtml,
+  jsonLd = []
 }) {
   const t = I18N[lang] || I18N.en;
   const langMeta = SITE.languages.find((l) => l.code === lang) || SITE.languages[0];
+  const ogImageUrl = `${SITE.siteUrl}/assets/og-cover.png`;
+  const jsonLdList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+  const jsonLdScripts = jsonLdList
+    .map((item) => `  <script type="application/ld+json">\n${serializeJsonLd(item)}\n  </script>`)
+    .join('\n');
 
   const hreflangs = SITE.languages
     .map(
@@ -75,11 +85,17 @@ ${hreflangs}
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${SITE.siteUrl}${canonicalPath}" />
+  <meta property="og:image" content="${ogImageUrl}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="${escapeHtml(title)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
+  <meta name="twitter:image" content="${ogImageUrl}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=${ASSET_VERSIONS.favicon}" />
-  <link rel="stylesheet" href="/assets/styles.css?v=${ASSET_VERSIONS.css}" />
+  <link rel="stylesheet" href="/assets/styles.css?v=${ASSET_VERSIONS.css}" />${jsonLdScripts ? `\n${jsonLdScripts}` : ''}
 </head>
 <body id="top">
   <header class="site-header">

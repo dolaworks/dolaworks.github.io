@@ -14,8 +14,8 @@ export const SITE = {
 export const I18N = {
   en: {
     meta: {
-      title: 'DolaWorks — Local-First Micro-Tool Studio',
-      description: 'Focused browser extensions and single-purpose gadgets. 1-minute setup, zero backend, 100% local privacy.'
+      title: 'DolaWorks — Local-First Chrome Extensions & Micro-Tool Studio',
+      description: 'Focused, local-first Chrome extensions and browser micro-tools. 1-minute setup, zero backend, 100% local privacy — including tools to unfollow non followers on X.'
     },
     nav: {
       tools: 'Gadgets',
@@ -113,8 +113,8 @@ export const I18N = {
   },
   zh: {
     meta: {
-      title: 'DolaWorks — 纯本地极简百宝袋工作室',
-      description: '专注单点痛点的浏览器微工具工厂：1 分钟上手、零重后端、100% 本地运行不上传数据。'
+      title: 'DolaWorks — 纯本地极简浏览器插件与百宝袋工作室',
+      description: '专注单点痛点的免费浏览器扩展与微工具工厂：1 分钟上手、零重后端、100% 本地运行不上传数据，涵盖推特批量取关未互关等高频实用工具。'
     },
     nav: {
       tools: '道具架',
@@ -212,8 +212,8 @@ export const I18N = {
   },
   ja: {
     meta: {
-      title: 'DolaWorks — ローカルファースト・ひみつ道具工房',
-      description: '1分で使える単機能ブラウザ拡張機能スタジオ。バックエンド不要、アカウント不要、100%ローカル実行でプライバシー保護。'
+      title: 'DolaWorks — ローカルファースト Chrome 拡張機能・ひみつ道具工房',
+      description: '1分で使える単機能 Chrome 拡張機能・ブラウザ微ツール工房。バックエンド不要、アカウント不要、100%ローカル実行で X 片思い解除などの日常タスクを安全に効率化。'
     },
     nav: {
       tools: '道具棚',

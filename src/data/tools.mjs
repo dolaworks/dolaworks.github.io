@@ -2,7 +2,7 @@ export const TOOLS = [
   {
     idNum: '01',
     slug: 'x-mutual-cleaner',
-    version: 'v0.1.0',
+    version: 'v1.0.0',
     platform: 'Chrome MV3',
     license: '100% Local',
     releaseUrl: 'https://github.com/dolaworks/extensions/releases',
@@ -12,10 +12,11 @@ export const TOOLS = [
     locales: {
       en: {
         name: 'X Mutual Cleaner',
-        tagline: 'Highlight and safely unfollow non-mutual accounts on X Following with follower thresholds and ratio rules.',
-        metaDescription: 'Local-first Chrome MV3 extension to preview non-mutual accounts on X (Twitter) with high-follower protection, ratio filtering, and rate-limited cleanup.',
+        metaTitle: 'X Mutual Cleaner — Unfollow Non Followers on X Safely (Chrome Extension) | DolaWorks',
+        tagline: 'Find, highlight, and safely unfollow non followers on X Following with high-follower protection and ratio rules.',
+        metaDescription: 'Free local-first Chrome MV3 extension to check and safely unfollow non followers on X (Twitter). Preview non-mutuals with high-follower protection, ratio filtering, and rate-limited cleanup.',
         mockup: {
-          panelTitle: 'X Mutual Cleaner // v0.1.0',
+          panelTitle: 'X Mutual Cleaner // v1.0.0',
           panelBadge: 'Dry-run',
           nonMutualBadge: 'Non-Mutual',
           protectedBadge: 'Protected',
@@ -91,10 +92,11 @@ export const TOOLS = [
       },
       zh: {
         name: 'X Mutual Cleaner（推特未互关清理助手）',
-        tagline: '在 X（Twitter）Following 页面纯本地标记未互关账号，支持高粉保护、粉关比过滤与限速安全清理。',
-        metaDescription: '纯本地运行的 Chrome MV3 扩展：在 X Following 页面一键高亮未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。',
+        metaTitle: 'X Mutual Cleaner — 推特批量取关未互关 Chrome 扩展（纯本地限速清理）| DolaWorks',
+        tagline: '在 X（Twitter）Following 页面纯本地检测并安全执行推特批量取关未互关，支持高粉保护、粉关比过滤与限速清理。',
+        metaDescription: '免费纯本地运行的 Chrome MV3 扩展：在 X（Twitter）Following 页面一键高亮并推特批量取关未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。',
         mockup: {
-          panelTitle: 'X Mutual Cleaner // v0.1.0',
+          panelTitle: 'X Mutual Cleaner // v1.0.0',
           panelBadge: '仅标记预览',
           nonMutualBadge: '未互关',
           protectedBadge: '高粉保护',
@@ -170,10 +172,11 @@ export const TOOLS = [
       },
       ja: {
         name: 'X Mutual Cleaner',
-        tagline: 'X（Twitter）のフォロー中一覧で片思いアカウントをローカル検出し、高フォロワー保護・比率ルール付きで安全に整理。',
-        metaDescription: '100%ローカル実行のChrome MV3拡張機能。XのFollowingページで片思いアカウントをプレビュー表示し、高フォロワー保護やFF比ルールで安全に整理します。',
+        metaTitle: 'X Mutual Cleaner — X 片思い解除 拡張機能（Chrome ローカル完結・安全整理）| DolaWorks',
+        tagline: 'X（Twitter）のフォロー中一覧で片思いアカウントをローカル検出し、高フォロワー保護・FF比ルール付きで安全に整理できる X 片思い 解除 拡張機能。',
+        metaDescription: '100%ローカル実行の無料 Chrome MV3 拡張機能。X（Twitter）のFollowingページで片思いアカウントをプレビュー表示し、高フォロワー保護やFF比ルール付きで安全に X 片思い解除・整理ができます。',
         mockup: {
-          panelTitle: 'X Mutual Cleaner // v0.1.0',
+          panelTitle: 'X Mutual Cleaner // v1.0.0',
           panelBadge: 'Dry-run',
           nonMutualBadge: '片思い',
           protectedBadge: '保護対象',

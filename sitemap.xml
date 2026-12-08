@@ -1,31 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dolaworks.github.io/en/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dolaworks.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dolaworks.github.io/zh/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dolaworks.github.io/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dolaworks.github.io/en/" />
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://dolaworks.github.io/zh/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dolaworks.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dolaworks.github.io/zh/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dolaworks.github.io/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dolaworks.github.io/en/" />
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://dolaworks.github.io/ja/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dolaworks.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dolaworks.github.io/zh/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dolaworks.github.io/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dolaworks.github.io/en/" />
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://dolaworks.github.io/en/tools/x-mutual-cleaner/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dolaworks.github.io/zh/tools/x-mutual-cleaner/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dolaworks.github.io/ja/tools/x-mutual-cleaner/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://dolaworks.github.io/zh/tools/x-mutual-cleaner/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dolaworks.github.io/zh/tools/x-mutual-cleaner/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dolaworks.github.io/ja/tools/x-mutual-cleaner/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://dolaworks.github.io/ja/tools/x-mutual-cleaner/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dolaworks.github.io/zh/tools/x-mutual-cleaner/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dolaworks.github.io/ja/tools/x-mutual-cleaner/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://dolaworks.github.io/privacy/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>

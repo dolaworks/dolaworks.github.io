@@ -1190,7 +1190,7 @@ code, pre, .mono {
 .site-footer {
   border-top: 2px solid var(--dw-ink);
   background: var(--dw-surface);
-  padding: 32px 0 44px;
+  padding: 32px 0 84px;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--dw-text-muted);
@@ -1277,6 +1277,12 @@ code, pre, .mono {
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1320px) {
+  .footer-inner {
+    padding-right: 68px;
+  }
+}
+
 @media (max-width: 1023px) {
   .hero-grid,
   .detail-hero-grid {
@@ -1328,6 +1334,14 @@ code, pre, .mono {
     bottom: 16px;
     width: 46px;
     height: 46px;
+  }
+
+  .site-footer {
+    padding: 28px 0 84px;
+  }
+
+  .footer-inner {
+    padding-right: 56px;
   }
 }
 

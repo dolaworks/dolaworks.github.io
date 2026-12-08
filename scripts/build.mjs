@@ -30,7 +30,81 @@ writeOutput('privacy/index.html', renderPrivacyPage());
 writeOutput('404.html', render404Page());
 
 // 3. Localized home pages & tool detail pages
-for (const { code: lang } of SITE.languages) {
+const ogImageUrl = `${SITE.siteUrl}/assets/og-cover.png`;
+
+function buildHomeJsonLd(langMeta, t) {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: SITE.brand,
+      url: `${SITE.siteUrl}/`,
+      logo: ogImageUrl,
+      sameAs: [SITE.githubOrgUrl],
+      description: t.meta.description
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.brand,
+      url: `${SITE.siteUrl}/${langMeta.code}/`,
+      inLanguage: langMeta.htmlLang,
+      description: t.meta.description,
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.brand,
+        url: `${SITE.siteUrl}/`
+      }
+    }
+  ];
+}
+
+function buildToolJsonLd(tool, langMeta, loc) {
+  const softwareApp = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: loc.name,
+    description: loc.metaDescription,
+    url: `${SITE.siteUrl}/${langMeta.code}/tools/${tool.slug}/`,
+    applicationCategory: 'BrowserApplication',
+    operatingSystem: 'Chrome, Edge, Arc, Brave (Chromium MV3)',
+    softwareVersion: String(tool.version || '').replace(/^v/i, ''),
+    inLanguage: langMeta.htmlLang,
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD'
+    },
+    downloadUrl: tool.releaseUrl,
+    codeRepository: tool.sourceUrl,
+    image: ogImageUrl,
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.brand,
+      url: `${SITE.siteUrl}/`
+    }
+  };
+
+  const faqPage = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: langMeta.htmlLang,
+    mainEntity: (loc.faq || []).map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
+  return [softwareApp, faqPage];
+}
+
+for (const langMeta of SITE.languages) {
+  const lang = langMeta.code;
   const t = I18N[lang];
   const homeHtml = renderLayout({
     lang,
@@ -38,7 +112,8 @@ for (const { code: lang } of SITE.languages) {
     description: t.meta.description,
     routeSuffix: '/',
     canonicalPath: `/${lang}/`,
-    bodyHtml: renderHomePage(lang)
+    bodyHtml: renderHomePage(lang),
+    jsonLd: buildHomeJsonLd(langMeta, t)
   });
   writeOutput(`${lang}/index.html`, homeHtml);
 
@@ -46,35 +121,59 @@ for (const { code: lang } of SITE.languages) {
     const loc = tool.locales[lang] || tool.locales.en;
     const detailHtml = renderLayout({
       lang,
-      title: `${loc.name} — ${SITE.brand}`,
+      title: loc.metaTitle || `${loc.name} — ${SITE.brand}`,
       description: loc.metaDescription,
       routeSuffix: `/tools/${tool.slug}/`,
       canonicalPath: `/${lang}/tools/${tool.slug}/`,
-      bodyHtml: renderToolDetailPage(tool, lang)
+      bodyHtml: renderToolDetailPage(tool, lang),
+      jsonLd: buildToolJsonLd(tool, langMeta, loc)
     });
     writeOutput(`${lang}/tools/${tool.slug}/index.html`, detailHtml);
   }
 }
 
-// 4. Generate sitemap.xml and robots.txt for Google Search Console
+// 4. Generate multilingual sitemap.xml (with xhtml:link hreflang alternates) and robots.txt
 const today = new Date().toISOString().slice(0, 10);
-const urls = [
-  ...SITE.languages.map((l) => `${SITE.siteUrl}/${l.code}/`),
+
+function renderAlternates(routeSuffix) {
+  const links = SITE.languages.map(
+    (l) =>
+      `    <xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${SITE.siteUrl}/${l.code}${routeSuffix}" />`
+  );
+  links.push(
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.siteUrl}/en${routeSuffix}" />`
+  );
+  return links.join('\n');
+}
+
+const sitemapEntries = [
+  ...SITE.languages.map((l) => ({
+    loc: `${SITE.siteUrl}/${l.code}/`,
+    routeSuffix: '/'
+  })),
   ...SITE.languages.flatMap((l) =>
-    TOOLS.map((tool) => `${SITE.siteUrl}/${l.code}/tools/${tool.slug}/`)
+    TOOLS.map((tool) => ({
+      loc: `${SITE.siteUrl}/${l.code}/tools/${tool.slug}/`,
+      routeSuffix: `/tools/${tool.slug}/`
+    }))
   ),
-  `${SITE.siteUrl}/privacy/`
+  {
+    loc: `${SITE.siteUrl}/privacy/`,
+    routeSuffix: null
+  }
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map(
-    (loc) => `  <url>
-    <loc>${loc}</loc>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapEntries
+  .map((entry) => {
+    const alternates = entry.routeSuffix ? `\n${renderAlternates(entry.routeSuffix)}` : '';
+    return `  <url>
+    <loc>${entry.loc}</loc>${alternates}
     <lastmod>${today}</lastmod>
-  </url>`
-  )
+  </url>`;
+  })
   .join('\n')}
 </urlset>
 `;

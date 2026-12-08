@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="d7sdXX2JU3t0wrwNuBo6hPqeR_WyFYBh4xTHKMk0mXs" />
-  <title>X Mutual Cleaner（推特未互关清理助手） — DolaWorks</title>
-  <meta name="description" content="纯本地运行的 Chrome MV3 扩展：在 X Following 页面一键高亮未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。" />
+  <title>X Mutual Cleaner — 推特批量取关未互关 Chrome 扩展（纯本地限速清理）| DolaWorks</title>
+  <meta name="description" content="免费纯本地运行的 Chrome MV3 扩展：在 X（Twitter）Following 页面一键高亮并推特批量取关未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。" />
   <link rel="canonical" href="https://dolaworks.github.io/zh/tools/x-mutual-cleaner/" />
   <link rel="alternate" hreflang="en" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
   <link rel="alternate" hreflang="zh-Hans" href="https://dolaworks.github.io/zh/tools/x-mutual-cleaner/" />
@@ -13,14 +13,88 @@
   <link rel="alternate" hreflang="x-default" href="https://dolaworks.github.io/en/tools/x-mutual-cleaner/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DolaWorks" />
-  <meta property="og:title" content="X Mutual Cleaner（推特未互关清理助手） — DolaWorks" />
-  <meta property="og:description" content="纯本地运行的 Chrome MV3 扩展：在 X Following 页面一键高亮未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。" />
+  <meta property="og:title" content="X Mutual Cleaner — 推特批量取关未互关 Chrome 扩展（纯本地限速清理）| DolaWorks" />
+  <meta property="og:description" content="免费纯本地运行的 Chrome MV3 扩展：在 X（Twitter）Following 页面一键高亮并推特批量取关未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。" />
   <meta property="og:url" content="https://dolaworks.github.io/zh/tools/x-mutual-cleaner/" />
+  <meta property="og:image" content="https://dolaworks.github.io/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="X Mutual Cleaner — 推特批量取关未互关 Chrome 扩展（纯本地限速清理）| DolaWorks" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="X Mutual Cleaner（推特未互关清理助手） — DolaWorks" />
-  <meta name="twitter:description" content="纯本地运行的 Chrome MV3 扩展：在 X Following 页面一键高亮未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。" />
+  <meta name="twitter:title" content="X Mutual Cleaner — 推特批量取关未互关 Chrome 扩展（纯本地限速清理）| DolaWorks" />
+  <meta name="twitter:description" content="免费纯本地运行的 Chrome MV3 扩展：在 X（Twitter）Following 页面一键高亮并推特批量取关未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。" />
+  <meta name="twitter:image" content="https://dolaworks.github.io/assets/og-cover.png" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=5603e782" />
-  <link rel="stylesheet" href="/assets/styles.css?v=429fd038" />
+  <link rel="stylesheet" href="/assets/styles.css?v=2ee8eb5c" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "X Mutual Cleaner（推特未互关清理助手）",
+  "description": "免费纯本地运行的 Chrome MV3 扩展：在 X（Twitter）Following 页面一键高亮并推特批量取关未互关账号，支持高粉保护规则、粉关比过滤与随机抖动限速清理。",
+  "url": "https://dolaworks.github.io/zh/tools/x-mutual-cleaner/",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome, Edge, Arc, Brave (Chromium MV3)",
+  "softwareVersion": "1.0.0",
+  "inLanguage": "zh-Hans",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/dolaworks/extensions/releases",
+  "codeRepository": "https://github.com/dolaworks/extensions/tree/main/extensions/x-mutual-cleaner",
+  "image": "https://dolaworks.github.io/assets/og-cover.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "DolaWorks",
+    "url": "https://dolaworks.github.io/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hans",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "如何更新或卸载插件？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "更新时只需下载新版 Release ZIP 覆盖解压目录，并在 chrome://extensions 页面点击刷新按钮即可；卸载直接点击「移除」。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "使用它会导致 X 账号被封禁或限流吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "插件内置随机安全延迟与单次上限保护，且所有取关均需您在当前页面显式触发。但 X 平台对高频取关有风控限制，请务必先用 Dry-run 模式预览并分批小量清理。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么部分账号会显示“缺失粉丝数被保守跳过”？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "X 页面采用滚动懒加载策略，部分尚未加载出完整资料数据的账号无法获取准确粉丝数。为防止误删高粉账号，插件会保守跳过此类账号。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持哪些浏览器？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持所有兼容 Chrome Manifest V3 的 Chromium 内核浏览器，包括 Google Chrome、Microsoft Edge、Arc 与 Brave。"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -72,12 +146,12 @@
           <div class="fade-up">
             <div class="tool-badges">
               <span class="badge badge-gold">Gadget #01</span>
-              <span class="badge badge-blue">v0.1.0</span>
+              <span class="badge badge-blue">v1.0.0</span>
               <span class="badge badge-neutral">Chrome MV3</span>
               <span class="badge badge-green">100% Local</span>
             </div>
             <h1 class="detail-title">X Mutual Cleaner（推特未互关清理助手）</h1>
-            <p class="detail-subtitle">在 X（Twitter）Following 页面纯本地标记未互关账号，支持高粉保护、粉关比过滤与限速安全清理。</p>
+            <p class="detail-subtitle">在 X（Twitter）Following 页面纯本地检测并安全执行推特批量取关未互关，支持高粉保护、粉关比过滤与限速清理。</p>
             <div class="cta-row">
               <a class="btn btn-primary" href="https://github.com/dolaworks/extensions/releases" target="_blank" rel="noopener noreferrer">下载 Release ZIP ↓</a>
               <a class="btn btn-ghost" href="#install">3 步安装指南 ↓</a>
@@ -118,7 +192,7 @@
 
             <div class="mockup-float-panel">
               <div class="panel-head">
-                <span>X Mutual Cleaner // v0.1.0</span>
+                <span>X Mutual Cleaner // v1.0.0</span>
                 <span class="badge badge-gold">仅标记预览</span>
               </div>
               <div class="panel-stats">
