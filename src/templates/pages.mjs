@@ -2,6 +2,14 @@ import { SITE, I18N } from '../data/site.mjs';
 import { escapeHtml } from './layout.mjs';
 import { BELL_LOGO_SVG, ANYWHERE_DOOR_SVG } from './icons.mjs';
 
+const FAVICON_LINKS = `  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />`;
+
 export function renderRootRedirectPage() {
   const hreflangs = SITE.languages
     .map(
@@ -45,7 +53,7 @@ ${hreflangs}
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${ogImageUrl}" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+${FAVICON_LINKS}
   <link rel="stylesheet" href="/assets/styles.css" />
   <noscript>
     <meta http-equiv="refresh" content="0; url=/en/" />
@@ -131,7 +139,7 @@ export function renderPrivacyPage() {
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${ogImageUrl}" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+${FAVICON_LINKS}
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
@@ -188,7 +196,7 @@ export function render404Page() {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — ${SITE.brand}</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+${FAVICON_LINKS}
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>

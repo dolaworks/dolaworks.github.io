@@ -16,7 +16,8 @@ function assetHash(filename) {
 const ASSET_VERSIONS = {
   css: assetHash('styles.css'),
   js: assetHash('app.js'),
-  favicon: assetHash('favicon.svg')
+  favicon: assetHash('favicon.svg'),
+  faviconPng: assetHash('favicon-192.png')
 };
 
 export function escapeHtml(str) {
@@ -94,7 +95,13 @@ ${hreflangs}
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${ogImageUrl}" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=${ASSET_VERSIONS.faviconPng}" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=${ASSET_VERSIONS.faviconPng}" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=${ASSET_VERSIONS.faviconPng}" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=${ASSET_VERSIONS.faviconPng}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=${ASSET_VERSIONS.favicon}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/assets/styles.css?v=${ASSET_VERSIONS.css}" />${jsonLdScripts ? `\n${jsonLdScripts}` : ''}
 </head>
 <body id="top">
