@@ -32,6 +32,32 @@ export function serializeJsonLd(data) {
   return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
 }
 
+export function renderAnalyticsHead() {
+  if (!SITE.gtmId) return '';
+  return `  <!-- Google Tag Manager -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l !== 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', '${SITE.gtmId}');
+  </script>
+  <!-- End Google Tag Manager -->`;
+}
+
+export function renderAnalyticsBody() {
+  if (!SITE.gtmId) return '';
+  return `  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->`;
+}
+
 export function renderLayout({
   lang,
   title,
@@ -75,6 +101,7 @@ export function renderLayout({
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+${renderAnalyticsHead()}
   <meta name="google-site-verification" content="d7sdXX2JU3t0wrwNuBo6hPqeR_WyFYBh4xTHKMk0mXs" />
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
@@ -105,6 +132,7 @@ ${hreflangs}
   <link rel="stylesheet" href="/assets/styles.css?v=${ASSET_VERSIONS.css}" />${jsonLdScripts ? `\n${jsonLdScripts}` : ''}
 </head>
 <body id="top">
+${renderAnalyticsBody()}
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/${lang}/">

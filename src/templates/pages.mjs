@@ -1,5 +1,5 @@
 import { SITE, I18N } from '../data/site.mjs';
-import { escapeHtml } from './layout.mjs';
+import { escapeHtml, renderAnalyticsHead, renderAnalyticsBody } from './layout.mjs';
 import { BELL_LOGO_SVG, ANYWHERE_DOOR_SVG } from './icons.mjs';
 
 const FAVICON_LINKS = `  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
@@ -123,6 +123,7 @@ export function renderPrivacyPage() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+${renderAnalyticsHead()}
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
   <link rel="canonical" href="${SITE.siteUrl}/privacy/" />
@@ -143,6 +144,7 @@ ${FAVICON_LINKS}
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
+${renderAnalyticsBody()}
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
@@ -195,11 +197,13 @@ export function render404Page() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+${renderAnalyticsHead()}
   <title>404 — ${SITE.brand}</title>
 ${FAVICON_LINKS}
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
+${renderAnalyticsBody()}
   <main class="section">
     <div class="container" style="max-width: 640px; padding-top: 72px;">
       <div class="privacy-box privacy-box-pink">

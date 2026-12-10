@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Tag Manager -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l !== 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-WQCJ4HGH');
+  </script>
+  <!-- End Google Tag Manager -->
   <meta name="google-site-verification" content="d7sdXX2JU3t0wrwNuBo6hPqeR_WyFYBh4xTHKMk0mXs" />
   <title>DolaWorks — ローカルファースト Chrome 拡張機能・ひみつ道具工房</title>
   <meta name="description" content="1分で使える単機能 Chrome 拡張機能・ブラウザ微ツール工房。バックエンド不要、アカウント不要、100%ローカル実行で X 片思い解除などの日常タスクを安全に効率化。" />
@@ -63,6 +78,9 @@
   </script>
 </head>
 <body id="top">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQCJ4HGH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/ja/">
@@ -257,7 +275,7 @@
             <span class="principle-tag">100% Local</span>
           </div>
           <h3 class="principle-title">100% ローカル完結</h3>
-          <p class="principle-desc">すべての処理はブラウザ内で完結。外部送信・トラッキング・Cookie収集は一切ありません。</p>
+          <p class="principle-desc">拡張機能の処理はすべてブラウザ内で完結し、外部送信はありません。公式サイトのみ匿名のアクセス集計を行います。</p>
         </div>
         </div>
       </div>
@@ -277,7 +295,7 @@
 </svg>
             <h2>プライバシーとローカル実行方針</h2>
           </div>
-          <p>DolaWorks の公式サイトおよびすべての拡張機能は、サードパーティの解析スクリプトやトラッキング Cookie を一切使用しません。</p>
+          <p>DolaWorks の拡張機能は、解析スクリプトや外部送信、トラッキング Cookie を一切使用しません。公式サイトでは Google Tag Manager 経由で Google Analytics を読み込み、ページビューの集計のみに利用します（_ga などの解析 Cookie を使用します）。広告配信やユーザープロファイリング、クロスサイト追跡には使用しません。</p>
           <p>設定データはブラウザの chrome.storage.local にのみ保存され、ユーザーが対象ページを開いて操作したときだけ動作します。</p>
           <p>認証 Cookie やセッション Token、アカウント情報を読み取ったり外部サーバーへ送信したりすることは決してありません。</p>
         </div>

@@ -2,6 +2,7 @@ export const SITE = {
   brand: 'DolaWorks',
   subBrand: 'GADGET LAB',
   siteUrl: 'https://dolaworks.github.io',
+  gtmId: 'GTM-WQCJ4HGH',
   githubOrgUrl: 'https://github.com/dolaworks',
   extensionsRepoUrl: 'https://github.com/dolaworks/extensions',
   languages: [
@@ -74,13 +75,13 @@ export const I18N = {
           tag: '100% Local',
           tone: 'pink',
           title: 'Your data never leaves your browser',
-          desc: 'All processing runs locally in-page. Zero analytics, zero cookies, zero external servers.'
+          desc: 'Gadget logic runs entirely in-page. The website only uses aggregate page-view analytics, with no profiles and no ads.'
         }
       ]
     },
     privacySection: {
       title: 'Privacy & Local-First Commitment',
-      p1: 'DolaWorks extensions and web pages operate without third-party tracking scripts, analytics cookies, or remote telemetry servers.',
+      p1: 'DolaWorks extensions contain no analytics, tracking scripts, or remote telemetry. The website uses Google Analytics, loaded via Google Tag Manager, to count aggregate page views only; it writes analytics cookies such as _ga and is never used for advertising, profiling, or cross-site tracking.',
       p2: 'All extension rules and preferences are stored locally via chrome.storage.local. Gadgets only interact with the active browser tab when you explicitly open and trigger them.',
       p3: 'We never read, collect, or transmit your authentication cookies, session tokens, or private account credentials.'
     },
@@ -172,14 +173,14 @@ export const I18N = {
           index: '03',
           tag: '100% Local',
           tone: 'pink',
-          title: '100% 纯本地隐私零遥测',
-          desc: '所有逻辑在浏览器本地执行，零遥测、零第三方追踪、零凭据上传。'
+          title: '100% 纯本地运行',
+          desc: '所有道具逻辑在浏览器本地执行，不上传任何数据；官网仅统计聚合访问量，不做用户画像与广告追踪。'
         }
       ]
     },
     privacySection: {
       title: '通用隐私与本地安全声明',
-      p1: 'DolaWorks 官网与旗下所有浏览器扩展均不接入任何第三方统计脚本、广告追踪或 Cookie 弹窗。',
+      p1: 'DolaWorks 扩展不接入任何统计脚本、远程遥测或追踪 Cookie。官网通过 Google Tag Manager 加载 Google Analytics，仅用于统计聚合访问量（会写入 _ga 等分析 Cookie），不用于广告投放、用户画像或跨站追踪。',
       p2: '扩展的规则配置仅保存在您的浏览器本地（chrome.storage.local），仅在您主动打开目标网页并点击触发时于当前页面内运行。',
       p3: '我们绝不读取、收集或上传您的账号 Cookie、登录 Token 或任何个人隐私数据。'
     },
@@ -272,13 +273,13 @@ export const I18N = {
           tag: '100% Local',
           tone: 'pink',
           title: '100% ローカル完結',
-          desc: 'すべての処理はブラウザ内で完結。外部送信・トラッキング・Cookie収集は一切ありません。'
+          desc: '拡張機能の処理はすべてブラウザ内で完結し、外部送信はありません。公式サイトのみ匿名のアクセス集計を行います。'
         }
       ]
     },
     privacySection: {
       title: 'プライバシーとローカル実行方針',
-      p1: 'DolaWorks の公式サイトおよびすべての拡張機能は、サードパーティの解析スクリプトやトラッキング Cookie を一切使用しません。',
+      p1: 'DolaWorks の拡張機能は、解析スクリプトや外部送信、トラッキング Cookie を一切使用しません。公式サイトでは Google Tag Manager 経由で Google Analytics を読み込み、ページビューの集計のみに利用します（_ga などの解析 Cookie を使用します）。広告配信やユーザープロファイリング、クロスサイト追跡には使用しません。',
       p2: '設定データはブラウザの chrome.storage.local にのみ保存され、ユーザーが対象ページを開いて操作したときだけ動作します。',
       p3: '認証 Cookie やセッション Token、アカウント情報を読み取ったり外部サーバーへ送信したりすることは決してありません。'
     },
